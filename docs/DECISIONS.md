@@ -14,3 +14,8 @@ One line each: date, decision, reason.
 - 2026-12-07 The integration test starts an Elasticsearch container next to Zeebe; reason: Camunda 8.8 does not start without secondary storage when authentication is on (`none` and in-memory H2 were tried and rejected by the image).
 - 2026-12-07 Playwright drives the Edge or Chrome already on the PC (`executablePath`, no browser download); reason: avoids a 150 MB download that would have to be cleaned up.
 - 2026-12-07 No toolchains were installed with `winget`; Gradle 8.14.3 was used from a scratch folder only to generate the wrapper and then deleted.
+- 2026-12-07 EKS uses two t3.medium nodes, not one; reason: Zeebe, Elasticsearch, a Redpanda pod and four services request about 4.5 GB.
+- 2026-12-07 Kafka on EKS is a Redpanda pod, not MSK Serverless; reason: lower cost and the same image as the local stack.
+- 2026-12-07 Camunda, Elasticsearch and Redpanda on EKS use emptyDir, not PVCs; reason: avoids the EBS CSI add-on for a 30 minute showcase.
+- 2026-12-07 The node role (launch template with metadata hop limit 2) gives the case service S3 access, scoped to one bucket; reason: simpler than IRSA.
+- 2026-12-07 Cloud UIs are reached with kubectl port-forward, no load balancers; reason: nothing public to forget in destroy.

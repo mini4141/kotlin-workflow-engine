@@ -1,0 +1,41 @@
+# POST /cases
+{
+    "id": 2,
+    "applicant": "Alice Example",
+    "amount": 12000.0,
+    "status": "SUBMITTED",
+    "createdAt": "2026-12-07T07:08:22.256239Z",
+    "riskScore": null,
+    "instanceKey": 2251799813685354,
+    "steps": []
+}
+# GET /cases?open=true (first call, then second call)
+X-Cache: MISS
+[{"id":2,"applicant":"Alice Example","amount":12000.00,"status":"PENDING_APPROVAL","createdAt":"2026-12-07T07:08:22.256239Z","riskScore":710,"instanceKey":2251799813685354,"steps":[]}]
+X-Cache: HIT
+[{"id":2,"applicant":"Alice Example","amount":12000.00,"status":"PENDING_APPROVAL","createdAt":"2026-12-07T07:08:22.256239Z","riskScore":710,"instanceKey":2251799813685354,"steps":[]}]
+# POST /cases/2/decision
+# GET /cases/2
+{
+    "id": 2,
+    "applicant": "Alice Example",
+    "amount": 12000.0,
+    "status": "APPROVED",
+    "createdAt": "2026-12-07T07:08:22.256239Z",
+    "riskScore": 710,
+    "instanceKey": 2251799813685354,
+    "steps": [
+        {
+            "step": "Submit",
+            "at": "2026-12-07T07:08:22.382881Z"
+        },
+        {
+            "step": "Risk check",
+            "at": "2026-12-07T07:08:22.530985Z"
+        },
+        {
+            "step": "Approve",
+            "at": "2026-12-07T07:08:26.910934Z"
+        }
+    ]
+}

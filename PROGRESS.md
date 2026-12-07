@@ -27,16 +27,16 @@ Baseline (operation 4, before any work): free disk 54,110 MB on C:; Docker had 3
 
 ## Phase 2: cloud (SPECS §10)
 
-- [ ] `screenshots/01-cloud-....png` for the headline behaviour on the cloud
-- [ ] `logs/` smoke output, `resources.txt`
+- [x] `screenshots/01-cloud-....png` for the headline behaviour on the cloud
+- [x] `logs/` smoke output, `resources.txt`
 
 ## Phase 3: destroy (SPECS §11)
 
-- [ ] `scripts/destroy.sh` and `scripts/verify-destroyed.sh` (exit 0) saved to `proof/phase3-destroy/`
+- [x] `scripts/destroy.sh` and `scripts/verify-destroyed.sh` (exit 0) saved to `proof/phase3-destroy/`
 
 ## Phase 4: write-up
 
-- [ ] `docs/PORTFOLIO.md`, `README.md`, `proof/README.md`, everything pushed
+- [x] `docs/PORTFOLIO.md`, `README.md`, `proof/README.md`, everything pushed
 
 ## Disk and cleanup (operations guide, section 0)
 

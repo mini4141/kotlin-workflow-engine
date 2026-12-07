@@ -1,0 +1,40 @@
+# Cloud resources (account id and IPs redacted)
+data.aws_iam_policy_document.eks_assume
+data.aws_iam_policy_document.node_assume
+data.aws_subnets.default
+data.aws_vpc.default
+aws_db_instance.this
+aws_db_subnet_group.this
+aws_ecr_repository.kwe
+aws_eks_cluster.this
+aws_eks_node_group.this
+aws_elasticache_cluster.this
+aws_elasticache_subnet_group.this
+aws_iam_role.cluster
+aws_iam_role.node
+aws_iam_role_policy.node_s3
+aws_iam_role_policy_attachment.cluster
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"]
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy"]
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy"]
+aws_launch_template.node
+aws_s3_bucket.archive
+aws_security_group.rds
+aws_security_group.redis
+random_id.suffix
+random_password.db
+
+# Tagged Project=kotlin-workflow-engine
+arn:aws:ec2:ap-southeast-2:<account>:launch-template/lt-0ff604e19d20c1f8d
+arn:aws:ec2:ap-southeast-2:<account>:security-group/sg-026643815eb3ba05e
+arn:aws:ec2:ap-southeast-2:<account>:security-group/sg-0a41a5eec0de7c967
+arn:aws:ecr:ap-southeast-2:<account>:repository/kotlin-workflow-engine
+arn:aws:eks:ap-southeast-2:<account>:cluster/kotlin-workflow-engine
+arn:aws:eks:ap-southeast-2:<account>:nodegroup/kotlin-workflow-engine/main/0ed127a5-98d4-ccfc-67d2-1718b1dd6cd3
+arn:aws:elasticache:ap-southeast-2:<account>:cluster:kotlin-workflow-engine
+arn:aws:elasticache:ap-southeast-2:<account>:subnetgroup:kotlin-workflow-engine
+arn:aws:rds:ap-southeast-2:<account>:db:kotlin-workflow-engine
+arn:aws:rds:ap-southeast-2:<account>:subgrp:kotlin-workflow-engine
+arn:aws:s3:::kotlin-workflow-engine-7154adcb
+
+# Started: 2026-12-07T06:49:52Z

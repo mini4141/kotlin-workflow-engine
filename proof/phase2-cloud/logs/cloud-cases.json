@@ -1,0 +1,32 @@
+[
+    {
+        "id": 3,
+        "applicant": "Alice Example",
+        "amount": 12000.0,
+        "status": "APPROVED",
+        "createdAt": "2026-12-07T07:08:40.972919Z",
+        "riskScore": 710,
+        "instanceKey": 2251799813685390,
+        "steps": []
+    },
+    {
+        "id": 2,
+        "applicant": "Alice Example",
+        "amount": 12000.0,
+        "status": "APPROVED",
+        "createdAt": "2026-12-07T07:08:22.256239Z",
+        "riskScore": 710,
+        "instanceKey": 2251799813685354,
+        "steps": []
+    },
+    {
+        "id": 1,
+        "applicant": "Alice Example",
+        "amount": 12000.0,
+        "status": "APPROVED",
+        "createdAt": "2026-12-07T07:07:42.256534Z",
+        "riskScore": 710,
+        "instanceKey": 2251799813685312,
+        "steps": []
+    }
+]

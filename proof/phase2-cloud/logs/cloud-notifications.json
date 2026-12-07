@@ -1,0 +1,26 @@
+[
+    {
+        "at": "2026-12-07T07:08:26.927762621Z",
+        "message": "{\"caseId\":2,\"step\":\"Approve\",\"status\":\"APPROVED\",\"detail\":\"\"}"
+    },
+    {
+        "at": "2026-12-07T07:08:22.551874102Z",
+        "message": "{\"caseId\":2,\"step\":\"Risk check\",\"status\":\"PENDING_APPROVAL\",\"detail\":\"score=710\"}"
+    },
+    {
+        "at": "2026-12-07T07:08:22.406155330Z",
+        "message": "{\"caseId\":2,\"step\":\"Submit\",\"status\":\"SUBMITTED\",\"detail\":\"\"}"
+    },
+    {
+        "at": "2026-12-07T07:07:48.475394370Z",
+        "message": "{\"caseId\":1,\"step\":\"Approve\",\"status\":\"APPROVED\",\"detail\":\"\"}"
+    },
+    {
+        "at": "2026-12-07T07:07:44.002890625Z",
+        "message": "{\"caseId\":1,\"step\":\"Risk check\",\"status\":\"PENDING_APPROVAL\",\"detail\":\"score=710\"}"
+    },
+    {
+        "at": "2026-12-07T07:07:43.730782413Z",
+        "message": "{\"caseId\":1,\"step\":\"Submit\",\"status\":\"SUBMITTED\",\"detail\":\"\"}"
+    }
+]

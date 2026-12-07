@@ -1,0 +1,837 @@
+deployment.apps/camunda scaled
+deployment.apps/case-service scaled
+deployment.apps/console scaled
+deployment.apps/elasticsearch scaled
+deployment.apps/notifications scaled
+deployment.apps/redpanda scaled
+deployment.apps/risk-stub scaled
+release "kwe" uninstalled
+No resources found
+delete: s3://kotlin-workflow-engine-7154adcb/cases/3.json
+delete: s3://kotlin-workflow-engine-7154adcb/cases/2.json
+[0m[1mrandom_id.suffix: Refreshing state... [id=cVStyw][0m
+[0m[1mrandom_password.db: Refreshing state... [id=none][0m
+[0m[1mdata.aws_iam_policy_document.node_assume: Reading...[0m[0m
+[0m[1mdata.aws_vpc.default: Reading...[0m[0m
+[0m[1mdata.aws_iam_policy_document.eks_assume: Reading...[0m[0m
+[0m[1maws_ecr_repository.kwe: Refreshing state... [id=kotlin-workflow-engine][0m
+[0m[1mdata.aws_iam_policy_document.eks_assume: Read complete after 0s [id=3552664922][0m
+[0m[1mdata.aws_iam_policy_document.node_assume: Read complete after 0s [id=2851119427][0m
+[0m[1maws_launch_template.node: Refreshing state... [id=lt-0ff604e19d20c1f8d][0m
+[0m[1maws_s3_bucket.archive: Refreshing state... [id=kotlin-workflow-engine-7154adcb][0m
+[0m[1maws_iam_role.node: Refreshing state... [id=kotlin-workflow-engine-node][0m
+[0m[1maws_iam_role.cluster: Refreshing state... [id=kotlin-workflow-engine-cluster][0m
+[0m[1maws_iam_role_policy_attachment.cluster: Refreshing state... [id=kotlin-workflow-engine-cluster-<account><account>06][0m
+[0m[1maws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy"]: Refreshing state... [id=kotlin-workflow-engine-node-<account><account>03][0m
+[0m[1maws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"]: Refreshing state... [id=kotlin-workflow-engine-node-<account><account>04][0m
+[0m[1maws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy"]: Refreshing state... [id=kotlin-workflow-engine-node-<account><account>05][0m
+[0m[1mdata.aws_vpc.default: Read complete after 3s [id=vpc-0a707bae9ec1bcb9f][0m
+[0m[1mdata.aws_subnets.default: Reading...[0m[0m
+[0m[1mdata.aws_subnets.default: Read complete after 0s [id=ap-southeast-2][0m
+[0m[1maws_elasticache_subnet_group.this: Refreshing state... [id=kotlin-workflow-engine][0m
+[0m[1maws_db_subnet_group.this: Refreshing state... [id=kotlin-workflow-engine][0m
+[0m[1maws_eks_cluster.this: Refreshing state... [id=kotlin-workflow-engine][0m
+[0m[1maws_security_group.rds: Refreshing state... [id=sg-0a41a5eec0de7c967][0m
+[0m[1maws_security_group.redis: Refreshing state... [id=sg-026643815eb3ba05e][0m
+[0m[1maws_eks_node_group.this: Refreshing state... [id=kotlin-workflow-engine:main][0m
+[0m[1maws_db_instance.this: Refreshing state... [id=db-HIONWP2SGSMKJRJGIHWJTNTOJI][0m
+[0m[1maws_elasticache_cluster.this: Refreshing state... [id=kotlin-workflow-engine][0m
+[0m[1maws_iam_role_policy.node_s3: Refreshing state... [id=kotlin-workflow-engine-node:archive-bucket][0m
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  [31m-[0m destroy[0m
+
+Terraform will perform the following actions:
+
+[1m  # aws_db_instance.this[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_db_instance" "this" {
+      [31m-[0m[0m address                               = "kotlin-workflow-engine.cxgg82kqq21y.ap-southeast-2.rds.amazonaws.com" [90m-> null[0m[0m
+      [31m-[0m[0m allocated_storage                     = 20 [90m-> null[0m[0m
+      [31m-[0m[0m apply_immediately                     = true [90m-> null[0m[0m
+      [31m-[0m[0m arn                                   = "arn:aws:rds:ap-southeast-2:<account>:db:kotlin-workflow-engine" [90m-> null[0m[0m
+      [31m-[0m[0m auto_minor_version_upgrade            = true [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone                     = "ap-southeast-2c" [90m-> null[0m[0m
+      [31m-[0m[0m backup_retention_period               = 0 [90m-> null[0m[0m
+      [31m-[0m[0m backup_target                         = "region" [90m-> null[0m[0m
+      [31m-[0m[0m backup_window                         = "16:38-17:08" [90m-> null[0m[0m
+      [31m-[0m[0m ca_cert_identifier                    = "rds-ca-rsa2048-g1" [90m-> null[0m[0m
+      [31m-[0m[0m copy_tags_to_snapshot                 = false [90m-> null[0m[0m
+      [31m-[0m[0m customer_owned_ip_enabled             = false [90m-> null[0m[0m
+      [31m-[0m[0m database_insights_mode                = "standard" [90m-> null[0m[0m
+      [31m-[0m[0m db_name                               = "kwe" [90m-> null[0m[0m
+      [31m-[0m[0m db_subnet_group_name                  = "kotlin-workflow-engine" [90m-> null[0m[0m
+      [31m-[0m[0m dedicated_log_volume                  = false [90m-> null[0m[0m
+      [31m-[0m[0m delete_automated_backups              = true [90m-> null[0m[0m
+      [31m-[0m[0m deletion_protection                   = false [90m-> null[0m[0m
+      [31m-[0m[0m domain_dns_ips                        = [] [90m-> null[0m[0m
+      [31m-[0m[0m enabled_cloudwatch_logs_exports       = [] [90m-> null[0m[0m
+      [31m-[0m[0m endpoint                              = "kotlin-workflow-engine.cxgg82kqq21y.ap-southeast-2.rds.amazonaws.com:3306" [90m-> null[0m[0m
+      [31m-[0m[0m engine                                = "mysql" [90m-> null[0m[0m
+      [31m-[0m[0m engine_lifecycle_support              = "open-source-rds-extended-support" [90m-> null[0m[0m
+      [31m-[0m[0m engine_version                        = "8.4" [90m-> null[0m[0m
+      [31m-[0m[0m engine_version_actual                 = "8.4.11" [90m-> null[0m[0m
+      [31m-[0m[0m hosted_zone_id                        = "Z32T0VRHXEXS0V" [90m-> null[0m[0m
+      [31m-[0m[0m iam_database_authentication_enabled   = false [90m-> null[0m[0m
+      [31m-[0m[0m id                                    = "db-HIONWP2SGSMKJRJGIHWJTNTOJI" [90m-> null[0m[0m
+      [31m-[0m[0m identifier                            = "kotlin-workflow-engine" [90m-> null[0m[0m
+      [31m-[0m[0m instance_class                        = "db.t4g.micro" [90m-> null[0m[0m
+      [31m-[0m[0m iops                                  = 0 [90m-> null[0m[0m
+      [31m-[0m[0m license_model                         = "general-public-license" [90m-> null[0m[0m
+      [31m-[0m[0m listener_endpoint                     = [] [90m-> null[0m[0m
+      [31m-[0m[0m maintenance_window                    = "wed:17:15-wed:17:45" [90m-> null[0m[0m
+      [31m-[0m[0m master_user_secret                    = [] [90m-> null[0m[0m
+      [31m-[0m[0m max_allocated_storage                 = 0 [90m-> null[0m[0m
+      [31m-[0m[0m monitoring_interval                   = 0 [90m-> null[0m[0m
+      [31m-[0m[0m multi_az                              = false [90m-> null[0m[0m
+      [31m-[0m[0m network_type                          = "IPV4" [90m-> null[0m[0m
+      [31m-[0m[0m option_group_name                     = "default:mysql-8-4" [90m-> null[0m[0m
+      [31m-[0m[0m parameter_group_name                  = "default.mysql8.4" [90m-> null[0m[0m
+      [31m-[0m[0m password                              = (sensitive value) [90m-> null[0m[0m
+      [31m-[0m[0m password_wo                           = (write-only attribute) [90m-> null[0m[0m
+      [31m-[0m[0m performance_insights_enabled          = false [90m-> null[0m[0m
+      [31m-[0m[0m performance_insights_retention_period = 0 [90m-> null[0m[0m
+      [31m-[0m[0m port                                  = 3306 [90m-> null[0m[0m
+      [31m-[0m[0m publicly_accessible                   = false [90m-> null[0m[0m
+      [31m-[0m[0m replicas                              = [] [90m-> null[0m[0m
+      [31m-[0m[0m resource_id                           = "db-HIONWP2SGSMKJRJGIHWJTNTOJI" [90m-> null[0m[0m
+      [31m-[0m[0m skip_final_snapshot                   = true [90m-> null[0m[0m
+      [31m-[0m[0m status                                = "available" [90m-> null[0m[0m
+      [31m-[0m[0m storage_encrypted                     = false [90m-> null[0m[0m
+      [31m-[0m[0m storage_throughput                    = 0 [90m-> null[0m[0m
+      [31m-[0m[0m storage_type                          = "gp2" [90m-> null[0m[0m
+      [31m-[0m[0m tags                                  = {} [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                              = {
+          [31m-[0m[0m "Ephemeral" = "true"
+          [31m-[0m[0m "ManagedBy" = "terraform"
+          [31m-[0m[0m "Owner"     = "alvieirvansyah"
+          [31m-[0m[0m "Project"   = "kotlin-workflow-engine"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m username                              = "kwe" [90m-> null[0m[0m
+      [31m-[0m[0m vpc_security_group_ids                = [
+          [31m-[0m[0m "sg-0a41a5eec0de7c967",
+        ] [90m-> null[0m[0m
+        [90m# (16 unchanged attributes hidden)[0m[0m
+    }
+
+[1m  # aws_db_subnet_group.this[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_db_subnet_group" "this" {
+      [31m-[0m[0m arn                     = "arn:aws:rds:ap-southeast-2:<account>:subgrp:kotlin-workflow-engine" [90m-> null[0m[0m
+      [31m-[0m[0m description             = "Managed by Terraform" [90m-> null[0m[0m
+      [31m-[0m[0m id                      = "kotlin-workflow-engine" [90m-> null[0m[0m
+      [31m-[0m[0m name                    = "kotlin-workflow-engine" [90m-> null[0m[0m
+      [31m-[0m[0m subnet_ids              = [
+          [31m-[0m[0m "subnet-02148e39d387591b0",
+          [31m-[0m[0m "subnet-04b3ff9ff94966366",
+          [31m-[0m[0m "subnet-0b1b5a03d7bcd2124",
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m supported_network_types = [
+          [31m-[0m[0m "IPV4",
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m tags                    = {} [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                = {
+          [31m-[0m[0m "Ephemeral" = "true"
+          [31m-[0m[0m "ManagedBy" = "terraform"
+          [31m-[0m[0m "Owner"     = "alvieirvansyah"
+          [31m-[0m[0m "Project"   = "kotlin-workflow-engine"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id                  = "vpc-0a707bae9ec1bcb9f" [90m-> null[0m[0m
+        [90m# (1 unchanged attribute hidden)[0m[0m
+    }
+
+[1m  # aws_ecr_repository.kwe[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_ecr_repository" "kwe" {
+      [31m-[0m[0m arn                  = "arn:aws:ecr:ap-southeast-2:<account>:repository/kotlin-workflow-engine" [90m-> null[0m[0m
+      [31m-[0m[0m force_delete         = true [90m-> null[0m[0m
+      [31m-[0m[0m id                   = "kotlin-workflow-engine" [90m-> null[0m[0m
+      [31m-[0m[0m image_tag_mutability = "MUTABLE" [90m-> null[0m[0m
+      [31m-[0m[0m name                 = "kotlin-workflow-engine" [90m-> null[0m[0m
+      [31m-[0m[0m registry_id          = "<account>" [90m-> null[0m[0m
+      [31m-[0m[0m repository_url       = "<account>.dkr.ecr.ap-southeast-2.amazonaws.com/kotlin-workflow-engine" [90m-> null[0m[0m
+      [31m-[0m[0m tags                 = {} [90m-> null[0m[0m
+      [31m-[0m[0m tags_all             = {
+          [31m-[0m[0m "Ephemeral" = "true"
+          [31m-[0m[0m "ManagedBy" = "terraform"
+          [31m-[0m[0m "Owner"     = "alvieirvansyah"
+          [31m-[0m[0m "Project"   = "kotlin-workflow-engine"
+        } [90m-> null[0m[0m
+
+      [31m-[0m[0m encryption_configuration {
+          [31m-[0m[0m encryption_type = "AES256" [90m-> null[0m[0m
+            [90m# (1 unchanged attribute hidden)[0m[0m
+        }
+
+      [31m-[0m[0m image_scanning_configuration {
+          [31m-[0m[0m scan_on_push = false [90m-> null[0m[0m
+        }
+    }
+
+[1m  # aws_eks_cluster.this[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_eks_cluster" "this" {
+      [31m-[0m[0m arn                           = "arn:aws:eks:ap-southeast-2:<account>:cluster/kotlin-workflow-engine" [90m-> null[0m[0m
+      [31m-[0m[0m bootstrap_self_managed_addons = true [90m-> null[0m[0m
+      [31m-[0m[0m certificate_authority         = [
+          [31m-[0m[0m {
+              [31m-[0m[0m data = "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURNVENDQWhtZ0F3SUJBZ0lRTWpVS3did3oxcE5xMDdnWkNjVVhXakFOQmdrcWhraUc5dzBCQVFzRkFEQW4KTVJBd0RnWURWUVFLRXdkQlYxTWdSVXRUTVJNd0VRWURWUVFERXdwcmRXSmxjbTVsZEdWek1CNFhEVEkyTVRJdwpOekEyTlRBMU5Gb1hEVE14TVRJd05qQTJOVEExTkZvd0p6RVFNQTRHQTFVRUNoTUhRVmRUSUVWTFV6RVRNQkVHCkExVUVBeE1LYTNWaVpYSnVaWFJsY3pDQ0FTSXdEUVlKS29aSWh2Y05BUUVCQlFBRGdnRVBBRENDQVFvQ2dnRUIKQUxDcmdZWmJoY3pRNHYyZWpKeXllS2RJY3V2WUNWSDFDOFdCclZ4cUdwUXM0RnlVTE95RkwvWDhGTVVXWk5DZAo1Z0s4Nndic2Jka2xHSnJVdzM4RmlJNEUxb1djc2w2VlRRQXV2Y3VZVGxXa2RhNUI4ZG5ELzdSMm1ZNDBiVU9pClk3VDF1ZzRoOEpHVmJwZ1pEZ3doL2xkR2M5Zy9IRytZVDN5UENvZCszempCTFFnOFd3ZjlHN2ZIY1A4a25jeEwKck9MRzVucW9uMG5HbjY3a3dMejFRNzdHTGpjTUFNS0xTdDQzMmpqRFljd3VmQ3ZIM2ZBRDhienQxdVRMUjdWNApnaWl5cW4zL2VZQVN5YWtMUENUWkgzK3FpSWVSNjIwVTlLdm1TT29uY1h5TllwV2tlaTlCb2ErRzhydVQrYVJhCmdQZWxmaWM2a0JvU3B4TGdVQWFrbXdrQ0F3RUFBYU5aTUZjd0RnWURWUjBQQVFIL0JBUURBZ0trTUE4R0ExVWQKRXdFQi93UUZNQU1CQWY4d0hRWURWUjBPQkJZRUZCeTBEL1d4TU1NS1dabVF5bmg4MERrNmxiNWZNQlVHQTFVZApFUVFPTUF5Q0NtdDFZbVZ5Ym1WMFpYTXdEUVlKS29aSWh2Y05BUUVMQlFBRGdnRUJBRnpxZlE3SW1HT3I4WkE3ClhrZkVlNTFQMjBKM1o0QkRxbGVIbmhZR09udy9NRzRkd0xJaVNMZHdtRG91WXVHVFUzZXZpZVlaTVJVWnA2SzgKeDFjWEZyYmhKZE9mc1A3UUxmMXI2T2xOdE5lY0Y4bjIvd2hWN1BNSVZNcXdlemx4dnNPd0U0SVFiQkY3TEhGYQoyNGJROUZtNjFXVFBma2szRkF3YkV5MURiblFLeWprSlpUd3dxZFFPQXQ5a2hWa2RNTWZjNGcvM3ArSGlSQU9KCktQakxsM081MjR4OTR4UEhaNnlXRTJ3MngrczJVTGhudnUvUkRFaDNDbFNRSjZnSmtzTS96REhVVnRpRTRUb0oKdndSM1FkMnBBa09hb3V4RGZoc2ljSGFhWkRNakNLT1BxQU1QOXkzWlZxMVVSUXVHelI0R0xWcUV4YVdUVmw0ZwowSkxzaGFFPQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg=="
+            },
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m created_at                    = "2026-12-07T06:50:46Z" [90m-> null[0m[0m
+      [31m-[0m[0m enabled_cluster_log_types     = [] [90m-> null[0m[0m
+      [31m-[0m[0m endpoint                      = "https://316CF45A85763EA6DE0E6088721E5304.gr7.ap-southeast-2.eks.amazonaws.com" [90m-> null[0m[0m
+      [31m-[0m[0m id                            = "kotlin-workflow-engine" [90m-> null[0m[0m
+      [31m-[0m[0m identity                      = [
+          [31m-[0m[0m {
+              [31m-[0m[0m oidc = [
+                  [31m-[0m[0m {
+                      [31m-[0m[0m issuer = "https://oidc.eks.ap-southeast-2.amazonaws.com/id/316CF45A85763EA6DE0E6088721E5304"
+                    },
+                ]
+            },
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m name                          = "kotlin-workflow-engine" [90m-> null[0m[0m
+      [31m-[0m[0m platform_version              = "eks.9" [90m-> null[0m[0m
+      [31m-[0m[0m role_arn                      = "arn:aws:iam::<account>:role/kotlin-workflow-engine-cluster" [90m-> null[0m[0m
+      [31m-[0m[0m status                        = "ACTIVE" [90m-> null[0m[0m
+      [31m-[0m[0m tags                          = {} [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                      = {
+          [31m-[0m[0m "Ephemeral" = "true"
+          [31m-[0m[0m "ManagedBy" = "terraform"
+          [31m-[0m[0m "Owner"     = "alvieirvansyah"
+          [31m-[0m[0m "Project"   = "kotlin-workflow-engine"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m version                       = "1.37" [90m-> null[0m[0m
+
+      [31m-[0m[0m access_config {
+          [31m-[0m[0m authentication_mode                         = "API_AND_CONFIG_MAP" [90m-> null[0m[0m
+          [31m-[0m[0m bootstrap_cluster_creator_admin_permissions = true [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m kubernetes_network_config {
+          [31m-[0m[0m ip_family         = "ipv4" [90m-> null[0m[0m
+          [31m-[0m[0m service_ipv4_cidr = "10.100.0.0/16" [90m-> null[0m[0m
+            [90m# (1 unchanged attribute hidden)[0m[0m
+
+          [31m-[0m[0m elastic_load_balancing {
+              [31m-[0m[0m enabled = false [90m-> null[0m[0m
+            }
+        }
+
+      [31m-[0m[0m upgrade_policy {
+          [31m-[0m[0m support_type = "EXTENDED" [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m vpc_config {
+          [31m-[0m[0m cluster_security_group_id = "sg-001b57cea73c869de" [90m-> null[0m[0m
+          [31m-[0m[0m endpoint_private_access   = false [90m-> null[0m[0m
+          [31m-[0m[0m endpoint_public_access    = true [90m-> null[0m[0m
+          [31m-[0m[0m public_access_cidrs       = [
+              [31m-[0m[0m "0.0.0.0/0",
+            ] [90m-> null[0m[0m
+          [31m-[0m[0m security_group_ids        = [] [90m-> null[0m[0m
+          [31m-[0m[0m subnet_ids                = [
+              [31m-[0m[0m "subnet-02148e39d387591b0",
+              [31m-[0m[0m "subnet-04b3ff9ff94966366",
+              [31m-[0m[0m "subnet-0b1b5a03d7bcd2124",
+            ] [90m-> null[0m[0m
+          [31m-[0m[0m vpc_id                    = "vpc-0a707bae9ec1bcb9f" [90m-> null[0m[0m
+        }
+    }
+
+[1m  # aws_eks_node_group.this[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_eks_node_group" "this" {
+      [31m-[0m[0m ami_type               = "AL2023_x86_64_STANDARD" [90m-> null[0m[0m
+      [31m-[0m[0m arn                    = "arn:aws:eks:ap-southeast-2:<account>:nodegroup/kotlin-workflow-engine/main/0ed127a5-98d4-ccfc-67d2-1718b1dd6cd3" [90m-> null[0m[0m
+      [31m-[0m[0m capacity_type          = "ON_DEMAND" [90m-> null[0m[0m
+      [31m-[0m[0m cluster_name           = "kotlin-workflow-engine" [90m-> null[0m[0m
+      [31m-[0m[0m disk_size              = 0 [90m-> null[0m[0m
+      [31m-[0m[0m id                     = "kotlin-workflow-engine:main" [90m-> null[0m[0m
+      [31m-[0m[0m instance_types         = [
+          [31m-[0m[0m "t3.medium",
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m labels                 = {} [90m-> null[0m[0m
+      [31m-[0m[0m node_group_name        = "main" [90m-> null[0m[0m
+      [31m-[0m[0m node_role_arn          = "arn:aws:iam::<account>:role/kotlin-workflow-engine-node" [90m-> null[0m[0m
+      [31m-[0m[0m release_version        = "1.37.1-20261119" [90m-> null[0m[0m
+      [31m-[0m[0m resources              = [
+          [31m-[0m[0m {
+              [31m-[0m[0m autoscaling_groups              = [
+                  [31m-[0m[0m {
+                      [31m-[0m[0m name = "eks-main-0ed127a5-98d4-ccfc-67d2-1718b1dd6cd3"
+                    },
+                ]
+                [90m# (1 unchanged attribute hidden)[0m[0m
+            },
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m status                 = "ACTIVE" [90m-> null[0m[0m
+      [31m-[0m[0m subnet_ids             = [
+          [31m-[0m[0m "subnet-02148e39d387591b0",
+          [31m-[0m[0m "subnet-04b3ff9ff94966366",
+          [31m-[0m[0m "subnet-0b1b5a03d7bcd2124",
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m tags                   = {} [90m-> null[0m[0m
+      [31m-[0m[0m tags_all               = {
+          [31m-[0m[0m "Ephemeral" = "true"
+          [31m-[0m[0m "ManagedBy" = "terraform"
+          [31m-[0m[0m "Owner"     = "alvieirvansyah"
+          [31m-[0m[0m "Project"   = "kotlin-workflow-engine"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m version                = "1.37" [90m-> null[0m[0m
+        [90m# (1 unchanged attribute hidden)[0m[0m
+
+      [31m-[0m[0m launch_template {
+          [31m-[0m[0m id      = "lt-0ff604e19d20c1f8d" [90m-> null[0m[0m
+          [31m-[0m[0m name    = "kotlin-workflow-engine-<account><account>01" [90m-> null[0m[0m
+          [31m-[0m[0m version = "1" [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m scaling_config {
+          [31m-[0m[0m desired_size = 2 [90m-> null[0m[0m
+          [31m-[0m[0m max_size     = 2 [90m-> null[0m[0m
+          [31m-[0m[0m min_size     = 2 [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m update_config {
+          [31m-[0m[0m max_unavailable            = 1 [90m-> null[0m[0m
+          [31m-[0m[0m max_unavailable_percentage = 0 [90m-> null[0m[0m
+        }
+    }
+
+[1m  # aws_elasticache_cluster.this[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_elasticache_cluster" "this" {
+      [31m-[0m[0m arn                        = "arn:aws:elasticache:ap-southeast-2:<account>:cluster:kotlin-workflow-engine" [90m-> null[0m[0m
+      [31m-[0m[0m auto_minor_version_upgrade = "true" [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone          = "ap-southeast-2a" [90m-> null[0m[0m
+      [31m-[0m[0m az_mode                    = "single-az" [90m-> null[0m[0m
+      [31m-[0m[0m cache_nodes                = [
+          [31m-[0m[0m {
+              [31m-[0m[0m address           = "kotlin-workflow-engine.ufug8o.0001.apse2.cache.amazonaws.com"
+              [31m-[0m[0m availability_zone = "ap-southeast-2a"
+              [31m-[0m[0m id                = "0001"
+              [31m-[0m[0m port              = 6379
+                [90m# (1 unchanged attribute hidden)[0m[0m
+            },
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m cluster_id                 = "kotlin-workflow-engine" [90m-> null[0m[0m
+      [31m-[0m[0m engine                     = "redis" [90m-> null[0m[0m
+      [31m-[0m[0m engine_version             = "7.1" [90m-> null[0m[0m
+      [31m-[0m[0m engine_version_actual      = "7.1.0" [90m-> null[0m[0m
+      [31m-[0m[0m id                         = "kotlin-workflow-engine" [90m-> null[0m[0m
+      [31m-[0m[0m ip_discovery               = "ipv4" [90m-> null[0m[0m
+      [31m-[0m[0m maintenance_window         = "thu:17:30-thu:18:30" [90m-> null[0m[0m
+      [31m-[0m[0m network_type               = "ipv4" [90m-> null[0m[0m
+      [31m-[0m[0m node_type                  = "cache.t4g.micro" [90m-> null[0m[0m
+      [31m-[0m[0m num_cache_nodes            = 1 [90m-> null[0m[0m
+      [31m-[0m[0m parameter_group_name       = "default.redis7" [90m-> null[0m[0m
+      [31m-[0m[0m port                       = 6379 [90m-> null[0m[0m
+      [31m-[0m[0m security_group_ids         = [
+          [31m-[0m[0m "sg-026643815eb3ba05e",
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m snapshot_retention_limit   = 0 [90m-> null[0m[0m
+      [31m-[0m[0m snapshot_window            = "13:30-14:30" [90m-> null[0m[0m
+      [31m-[0m[0m subnet_group_name          = "kotlin-workflow-engine" [90m-> null[0m[0m
+      [31m-[0m[0m tags                       = {} [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                   = {
+          [31m-[0m[0m "Ephemeral" = "true"
+          [31m-[0m[0m "ManagedBy" = "terraform"
+          [31m-[0m[0m "Owner"     = "alvieirvansyah"
+          [31m-[0m[0m "Project"   = "kotlin-workflow-engine"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m transit_encryption_enabled = false [90m-> null[0m[0m
+        [90m# (2 unchanged attributes hidden)[0m[0m
+    }
+
+[1m  # aws_elasticache_subnet_group.this[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_elasticache_subnet_group" "this" {
+      [31m-[0m[0m arn         = "arn:aws:elasticache:ap-southeast-2:<account>:subnetgroup:kotlin-workflow-engine" [90m-> null[0m[0m
+      [31m-[0m[0m description = "Managed by Terraform" [90m-> null[0m[0m
+      [31m-[0m[0m id          = "kotlin-workflow-engine" [90m-> null[0m[0m
+      [31m-[0m[0m name        = "kotlin-workflow-engine" [90m-> null[0m[0m
+      [31m-[0m[0m subnet_ids  = [
+          [31m-[0m[0m "subnet-02148e39d387591b0",
+          [31m-[0m[0m "subnet-04b3ff9ff94966366",
+          [31m-[0m[0m "subnet-0b1b5a03d7bcd2124",
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m tags        = {} [90m-> null[0m[0m
+      [31m-[0m[0m tags_all    = {
+          [31m-[0m[0m "Ephemeral" = "true"
+          [31m-[0m[0m "ManagedBy" = "terraform"
+          [31m-[0m[0m "Owner"     = "alvieirvansyah"
+          [31m-[0m[0m "Project"   = "kotlin-workflow-engine"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id      = "vpc-0a707bae9ec1bcb9f" [90m-> null[0m[0m
+    }
+
+[1m  # aws_iam_role.cluster[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_iam_role" "cluster" {
+      [31m-[0m[0m arn                   = "arn:aws:iam::<account>:role/kotlin-workflow-engine-cluster" [90m-> null[0m[0m
+      [31m-[0m[0m assume_role_policy    = jsonencode(
+            {
+              [31m-[0m[0m Statement = [
+                  [31m-[0m[0m {
+                      [31m-[0m[0m Action    = "sts:AssumeRole"
+                      [31m-[0m[0m Effect    = "Allow"
+                      [31m-[0m[0m Principal = {
+                          [31m-[0m[0m Service = "eks.amazonaws.com"
+                        }
+                    },
+                ]
+              [31m-[0m[0m Version   = "2012-10-17"
+            }
+        ) [90m-> null[0m[0m
+      [31m-[0m[0m create_date           = "2026-12-07T06:50:42Z" [90m-> null[0m[0m
+      [31m-[0m[0m force_detach_policies = false [90m-> null[0m[0m
+      [31m-[0m[0m id                    = "kotlin-workflow-engine-cluster" [90m-> null[0m[0m
+      [31m-[0m[0m managed_policy_arns   = [
+          [31m-[0m[0m "arn:aws:iam::aws:policy/AmazonEKSClusterPolicy",
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m max_session_duration  = 3600 [90m-> null[0m[0m
+      [31m-[0m[0m name                  = "kotlin-workflow-engine-cluster" [90m-> null[0m[0m
+      [31m-[0m[0m path                  = "/" [90m-> null[0m[0m
+      [31m-[0m[0m tags                  = {} [90m-> null[0m[0m
+      [31m-[0m[0m tags_all              = {
+          [31m-[0m[0m "Ephemeral" = "true"
+          [31m-[0m[0m "ManagedBy" = "terraform"
+          [31m-[0m[0m "Owner"     = "alvieirvansyah"
+          [31m-[0m[0m "Project"   = "kotlin-workflow-engine"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m unique_id             = "AROAUMWDPIHWADUSZRDUI" [90m-> null[0m[0m
+        [90m# (3 unchanged attributes hidden)[0m[0m
+    }
+
+[1m  # aws_iam_role.node[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_iam_role" "node" {
+      [31m-[0m[0m arn                   = "arn:aws:iam::<account>:role/kotlin-workflow-engine-node" [90m-> null[0m[0m
+      [31m-[0m[0m assume_role_policy    = jsonencode(
+            {
+              [31m-[0m[0m Statement = [
+                  [31m-[0m[0m {
+                      [31m-[0m[0m Action    = "sts:AssumeRole"
+                      [31m-[0m[0m Effect    = "Allow"
+                      [31m-[0m[0m Principal = {
+                          [31m-[0m[0m Service = "ec2.amazonaws.com"
+                        }
+                    },
+                ]
+              [31m-[0m[0m Version   = "2012-10-17"
+            }
+        ) [90m-> null[0m[0m
+      [31m-[0m[0m create_date           = "2026-12-07T06:50:42Z" [90m-> null[0m[0m
+      [31m-[0m[0m force_detach_policies = false [90m-> null[0m[0m
+      [31m-[0m[0m id                    = "kotlin-workflow-engine-node" [90m-> null[0m[0m
+      [31m-[0m[0m managed_policy_arns   = [
+          [31m-[0m[0m "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly",
+          [31m-[0m[0m "arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy",
+          [31m-[0m[0m "arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy",
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m max_session_duration  = 3600 [90m-> null[0m[0m
+      [31m-[0m[0m name                  = "kotlin-workflow-engine-node" [90m-> null[0m[0m
+      [31m-[0m[0m path                  = "/" [90m-> null[0m[0m
+      [31m-[0m[0m tags                  = {} [90m-> null[0m[0m
+      [31m-[0m[0m tags_all              = {
+          [31m-[0m[0m "Ephemeral" = "true"
+          [31m-[0m[0m "ManagedBy" = "terraform"
+          [31m-[0m[0m "Owner"     = "alvieirvansyah"
+          [31m-[0m[0m "Project"   = "kotlin-workflow-engine"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m unique_id             = "AROAUMWDPIHWOG6LSRYGK" [90m-> null[0m[0m
+        [90m# (3 unchanged attributes hidden)[0m[0m
+
+      [31m-[0m[0m inline_policy {
+          [31m-[0m[0m name   = "archive-bucket" [90m-> null[0m[0m
+          [31m-[0m[0m policy = jsonencode(
+                {
+                  [31m-[0m[0m Statement = [
+                      [31m-[0m[0m {
+                          [31m-[0m[0m Action   = [
+                              [31m-[0m[0m "s3:PutObject",
+                              [31m-[0m[0m "s3:GetObject",
+                              [31m-[0m[0m "s3:ListBucket",
+                            ]
+                          [31m-[0m[0m Effect   = "Allow"
+                          [31m-[0m[0m Resource = [
+                              [31m-[0m[0m "arn:aws:s3:::kotlin-workflow-engine-7154adcb",
+                              [31m-[0m[0m "arn:aws:s3:::kotlin-workflow-engine-7154adcb/*",
+                            ]
+                        },
+                    ]
+                  [31m-[0m[0m Version   = "2012-10-17"
+                }
+            ) [90m-> null[0m[0m
+        }
+    }
+
+[1m  # aws_iam_role_policy.node_s3[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_iam_role_policy" "node_s3" {
+      [31m-[0m[0m id          = "kotlin-workflow-engine-node:archive-bucket" [90m-> null[0m[0m
+      [31m-[0m[0m name        = "archive-bucket" [90m-> null[0m[0m
+      [31m-[0m[0m policy      = jsonencode(
+            {
+              [31m-[0m[0m Statement = [
+                  [31m-[0m[0m {
+                      [31m-[0m[0m Action   = [
+                          [31m-[0m[0m "s3:PutObject",
+                          [31m-[0m[0m "s3:GetObject",
+                          [31m-[0m[0m "s3:ListBucket",
+                        ]
+                      [31m-[0m[0m Effect   = "Allow"
+                      [31m-[0m[0m Resource = [
+                          [31m-[0m[0m "arn:aws:s3:::kotlin-workflow-engine-7154adcb",
+                          [31m-[0m[0m "arn:aws:s3:::kotlin-workflow-engine-7154adcb/*",
+                        ]
+                    },
+                ]
+              [31m-[0m[0m Version   = "2012-10-17"
+            }
+        ) [90m-> null[0m[0m
+      [31m-[0m[0m role        = "kotlin-workflow-engine-node" [90m-> null[0m[0m
+        [90m# (1 unchanged attribute hidden)[0m[0m
+    }
+
+[1m  # aws_iam_role_policy_attachment.cluster[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_iam_role_policy_attachment" "cluster" {
+      [31m-[0m[0m id         = "kotlin-workflow-engine-cluster-<account><account>06" [90m-> null[0m[0m
+      [31m-[0m[0m policy_arn = "arn:aws:iam::aws:policy/AmazonEKSClusterPolicy" [90m-> null[0m[0m
+      [31m-[0m[0m role       = "kotlin-workflow-engine-cluster" [90m-> null[0m[0m
+    }
+
+[1m  # aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_iam_role_policy_attachment" "node" {
+      [31m-[0m[0m id         = "kotlin-workflow-engine-node-<account><account>04" [90m-> null[0m[0m
+      [31m-[0m[0m policy_arn = "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly" [90m-> null[0m[0m
+      [31m-[0m[0m role       = "kotlin-workflow-engine-node" [90m-> null[0m[0m
+    }
+
+[1m  # aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy"][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_iam_role_policy_attachment" "node" {
+      [31m-[0m[0m id         = "kotlin-workflow-engine-node-<account><account>05" [90m-> null[0m[0m
+      [31m-[0m[0m policy_arn = "arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy" [90m-> null[0m[0m
+      [31m-[0m[0m role       = "kotlin-workflow-engine-node" [90m-> null[0m[0m
+    }
+
+[1m  # aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy"][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_iam_role_policy_attachment" "node" {
+      [31m-[0m[0m id         = "kotlin-workflow-engine-node-<account><account>03" [90m-> null[0m[0m
+      [31m-[0m[0m policy_arn = "arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy" [90m-> null[0m[0m
+      [31m-[0m[0m role       = "kotlin-workflow-engine-node" [90m-> null[0m[0m
+    }
+
+[1m  # aws_launch_template.node[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_launch_template" "node" {
+      [31m-[0m[0m arn                                  = "arn:aws:ec2:ap-southeast-2:<account>:launch-template/lt-0ff604e19d20c1f8d" [90m-> null[0m[0m
+      [31m-[0m[0m default_version                      = 1 [90m-> null[0m[0m
+      [31m-[0m[0m disable_api_stop                     = false [90m-> null[0m[0m
+      [31m-[0m[0m disable_api_termination              = false [90m-> null[0m[0m
+      [31m-[0m[0m id                                   = "lt-0ff604e19d20c1f8d" [90m-> null[0m[0m
+      [31m-[0m[0m latest_version                       = 1 [90m-> null[0m[0m
+      [31m-[0m[0m name                                 = "kotlin-workflow-engine-<account><account>01" [90m-> null[0m[0m
+      [31m-[0m[0m name_prefix                          = "kotlin-workflow-engine-" [90m-> null[0m[0m
+      [31m-[0m[0m security_group_names                 = [] [90m-> null[0m[0m
+      [31m-[0m[0m tags                                 = {} [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                             = {
+          [31m-[0m[0m "Ephemeral" = "true"
+          [31m-[0m[0m "ManagedBy" = "terraform"
+          [31m-[0m[0m "Owner"     = "alvieirvansyah"
+          [31m-[0m[0m "Project"   = "kotlin-workflow-engine"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_security_group_ids               = [] [90m-> null[0m[0m
+        [90m# (9 unchanged attributes hidden)[0m[0m
+
+      [31m-[0m[0m metadata_options {
+          [31m-[0m[0m http_endpoint               = "enabled" [90m-> null[0m[0m
+          [31m-[0m[0m http_put_response_hop_limit = 2 [90m-> null[0m[0m
+          [31m-[0m[0m http_tokens                 = "required" [90m-> null[0m[0m
+            [90m# (2 unchanged attributes hidden)[0m[0m
+        }
+    }
+
+[1m  # aws_s3_bucket.archive[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_s3_bucket" "archive" {
+      [31m-[0m[0m arn                         = "arn:aws:s3:::kotlin-workflow-engine-7154adcb" [90m-> null[0m[0m
+      [31m-[0m[0m bucket                      = "kotlin-workflow-engine-7154adcb" [90m-> null[0m[0m
+      [31m-[0m[0m bucket_domain_name          = "kotlin-workflow-engine-7154adcb.s3.amazonaws.com" [90m-> null[0m[0m
+      [31m-[0m[0m bucket_regional_domain_name = "kotlin-workflow-engine-7154adcb.s3.ap-southeast-2.amazonaws.com" [90m-> null[0m[0m
+      [31m-[0m[0m force_destroy               = true [90m-> null[0m[0m
+      [31m-[0m[0m hosted_zone_id              = "Z1WCIGYICN2BYD" [90m-> null[0m[0m
+      [31m-[0m[0m id                          = "kotlin-workflow-engine-7154adcb" [90m-> null[0m[0m
+      [31m-[0m[0m object_lock_enabled         = false [90m-> null[0m[0m
+      [31m-[0m[0m region                      = "ap-southeast-2" [90m-> null[0m[0m
+      [31m-[0m[0m request_payer               = "BucketOwner" [90m-> null[0m[0m
+      [31m-[0m[0m tags                        = {} [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                    = {
+          [31m-[0m[0m "Ephemeral" = "true"
+          [31m-[0m[0m "ManagedBy" = "terraform"
+          [31m-[0m[0m "Owner"     = "alvieirvansyah"
+          [31m-[0m[0m "Project"   = "kotlin-workflow-engine"
+        } [90m-> null[0m[0m
+        [90m# (3 unchanged attributes hidden)[0m[0m
+
+      [31m-[0m[0m grant {
+          [31m-[0m[0m id          = "7b8b813ad99170212cc295f2da233758dd2060a44f0742a4bdc86457313b4e0d" [90m-> null[0m[0m
+          [31m-[0m[0m permissions = [
+              [31m-[0m[0m "FULL_CONTROL",
+            ] [90m-> null[0m[0m
+          [31m-[0m[0m type        = "CanonicalUser" [90m-> null[0m[0m
+            [90m# (1 unchanged attribute hidden)[0m[0m
+        }
+
+      [31m-[0m[0m server_side_encryption_configuration {
+          [31m-[0m[0m rule {
+              [31m-[0m[0m bucket_key_enabled = false [90m-> null[0m[0m
+
+              [31m-[0m[0m apply_server_side_encryption_by_default {
+                  [31m-[0m[0m sse_algorithm     = "AES256" [90m-> null[0m[0m
+                    [90m# (1 unchanged attribute hidden)[0m[0m
+                }
+            }
+        }
+
+      [31m-[0m[0m versioning {
+          [31m-[0m[0m enabled    = false [90m-> null[0m[0m
+          [31m-[0m[0m mfa_delete = false [90m-> null[0m[0m
+        }
+    }
+
+[1m  # aws_security_group.rds[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_security_group" "rds" {
+      [31m-[0m[0m arn                    = "arn:aws:ec2:ap-southeast-2:<account>:security-group/sg-0a41a5eec0de7c967" [90m-> null[0m[0m
+      [31m-[0m[0m description            = "Managed by Terraform" [90m-> null[0m[0m
+      [31m-[0m[0m egress                 = [] [90m-> null[0m[0m
+      [31m-[0m[0m id                     = "sg-0a41a5eec0de7c967" [90m-> null[0m[0m
+      [31m-[0m[0m ingress                = [
+          [31m-[0m[0m {
+              [31m-[0m[0m cidr_blocks      = []
+              [31m-[0m[0m description      = "MySQL from EKS nodes and pods only"
+              [31m-[0m[0m from_port        = 3306
+              [31m-[0m[0m ipv6_cidr_blocks = []
+              [31m-[0m[0m prefix_list_ids  = []
+              [31m-[0m[0m protocol         = "tcp"
+              [31m-[0m[0m security_groups  = [
+                  [31m-[0m[0m "sg-001b57cea73c869de",
+                ]
+              [31m-[0m[0m self             = false
+              [31m-[0m[0m to_port          = 3306
+            },
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m name                   = "kotlin-workflow-engine-rds" [90m-> null[0m[0m
+      [31m-[0m[0m owner_id               = "<account>" [90m-> null[0m[0m
+      [31m-[0m[0m revoke_rules_on_delete = false [90m-> null[0m[0m
+      [31m-[0m[0m tags                   = {} [90m-> null[0m[0m
+      [31m-[0m[0m tags_all               = {
+          [31m-[0m[0m "Ephemeral" = "true"
+          [31m-[0m[0m "ManagedBy" = "terraform"
+          [31m-[0m[0m "Owner"     = "alvieirvansyah"
+          [31m-[0m[0m "Project"   = "kotlin-workflow-engine"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id                 = "vpc-0a707bae9ec1bcb9f" [90m-> null[0m[0m
+        [90m# (1 unchanged attribute hidden)[0m[0m
+    }
+
+[1m  # aws_security_group.redis[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_security_group" "redis" {
+      [31m-[0m[0m arn                    = "arn:aws:ec2:ap-southeast-2:<account>:security-group/sg-026643815eb3ba05e" [90m-> null[0m[0m
+      [31m-[0m[0m description            = "Managed by Terraform" [90m-> null[0m[0m
+      [31m-[0m[0m egress                 = [] [90m-> null[0m[0m
+      [31m-[0m[0m id                     = "sg-026643815eb3ba05e" [90m-> null[0m[0m
+      [31m-[0m[0m ingress                = [
+          [31m-[0m[0m {
+              [31m-[0m[0m cidr_blocks      = []
+              [31m-[0m[0m description      = "Redis from EKS nodes and pods only"
+              [31m-[0m[0m from_port        = 6379
+              [31m-[0m[0m ipv6_cidr_blocks = []
+              [31m-[0m[0m prefix_list_ids  = []
+              [31m-[0m[0m protocol         = "tcp"
+              [31m-[0m[0m security_groups  = [
+                  [31m-[0m[0m "sg-001b57cea73c869de",
+                ]
+              [31m-[0m[0m self             = false
+              [31m-[0m[0m to_port          = 6379
+            },
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m name                   = "kotlin-workflow-engine-redis" [90m-> null[0m[0m
+      [31m-[0m[0m owner_id               = "<account>" [90m-> null[0m[0m
+      [31m-[0m[0m revoke_rules_on_delete = false [90m-> null[0m[0m
+      [31m-[0m[0m tags                   = {} [90m-> null[0m[0m
+      [31m-[0m[0m tags_all               = {
+          [31m-[0m[0m "Ephemeral" = "true"
+          [31m-[0m[0m "ManagedBy" = "terraform"
+          [31m-[0m[0m "Owner"     = "alvieirvansyah"
+          [31m-[0m[0m "Project"   = "kotlin-workflow-engine"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id                 = "vpc-0a707bae9ec1bcb9f" [90m-> null[0m[0m
+        [90m# (1 unchanged attribute hidden)[0m[0m
+    }
+
+[1m  # random_id.suffix[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "random_id" "suffix" {
+      [31m-[0m[0m b64_std     = "cVStyw==" [90m-> null[0m[0m
+      [31m-[0m[0m b64_url     = "cVStyw" [90m-> null[0m[0m
+      [31m-[0m[0m byte_length = 4 [90m-> null[0m[0m
+      [31m-[0m[0m dec         = "1901374923" [90m-> null[0m[0m
+      [31m-[0m[0m hex         = "7154adcb" [90m-> null[0m[0m
+      [31m-[0m[0m id          = "cVStyw" [90m-> null[0m[0m
+    }
+
+[1m  # random_password.db[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "random_password" "db" {
+      [31m-[0m[0m bcrypt_hash = (sensitive value) [90m-> null[0m[0m
+      [31m-[0m[0m id          = "none" [90m-> null[0m[0m
+      [31m-[0m[0m length      = 24 [90m-> null[0m[0m
+      [31m-[0m[0m lower       = true [90m-> null[0m[0m
+      [31m-[0m[0m min_lower   = 0 [90m-> null[0m[0m
+      [31m-[0m[0m min_numeric = 0 [90m-> null[0m[0m
+      [31m-[0m[0m min_special = 0 [90m-> null[0m[0m
+      [31m-[0m[0m min_upper   = 0 [90m-> null[0m[0m
+      [31m-[0m[0m number      = true [90m-> null[0m[0m
+      [31m-[0m[0m numeric     = true [90m-> null[0m[0m
+      [31m-[0m[0m result      = (sensitive value) [90m-> null[0m[0m
+      [31m-[0m[0m special     = false [90m-> null[0m[0m
+      [31m-[0m[0m upper       = true [90m-> null[0m[0m
+    }
+
+[1mPlan:[0m [0m0 to add, 0 to change, 20 to destroy.
+
+Changes to Outputs:
+  [31m-[0m[0m bucket             = "kotlin-workflow-engine-7154adcb" [90m-> null[0m[0m
+  [31m-[0m[0m cluster_name       = "kotlin-workflow-engine" [90m-> null[0m[0m
+  [31m-[0m[0m db_password        = (sensitive value) [90m-> null[0m[0m
+  [31m-[0m[0m ecr_registry       = "<account>.dkr.ecr.ap-southeast-2.amazonaws.com" [90m-> null[0m[0m
+  [31m-[0m[0m ecr_repository_url = "<account>.dkr.ecr.ap-southeast-2.amazonaws.com/kotlin-workflow-engine" [90m-> null[0m[0m
+  [31m-[0m[0m rds_address        = "kotlin-workflow-engine.cxgg82kqq21y.ap-southeast-2.rds.amazonaws.com" [90m-> null[0m[0m
+  [31m-[0m[0m redis_address      = "kotlin-workflow-engine.ufug8o.0001.apse2.cache.amazonaws.com" [90m-> null[0m[0m
+  [31m-[0m[0m region             = "ap-southeast-2" [90m-> null[0m[0m
+[0m[1maws_iam_role_policy.node_s3: Destroying... [id=kotlin-workflow-engine-node:archive-bucket][0m[0m
+[0m[1maws_ecr_repository.kwe: Destroying... [id=kotlin-workflow-engine][0m[0m
+[0m[1maws_eks_node_group.this: Destroying... [id=kotlin-workflow-engine:main][0m[0m
+[0m[1maws_elasticache_cluster.this: Destroying... [id=kotlin-workflow-engine][0m[0m
+[0m[1maws_db_instance.this: Destroying... [id=db-HIONWP2SGSMKJRJGIHWJTNTOJI][0m[0m
+[0m[1maws_iam_role_policy.node_s3: Destruction complete after 1s[0m
+[0m[1maws_s3_bucket.archive: Destroying... [id=kotlin-workflow-engine-7154adcb][0m[0m
+[0m[1maws_ecr_repository.kwe: Destruction complete after 2s[0m
+[0m[1maws_s3_bucket.archive: Destruction complete after 1s[0m
+[0m[1mrandom_id.suffix: Destroying... [id=cVStyw][0m[0m
+[0m[1mrandom_id.suffix: Destruction complete after 0s[0m
+[0m[1maws_eks_node_group.this: Still destroying... [id=kotlin-workflow-engine:main, 00m10s elapsed][0m[0m
+[0m[1maws_elasticache_cluster.this: Still destroying... [id=kotlin-workflow-engine, 00m10s elapsed][0m[0m
+[0m[1maws_db_instance.this: Still destroying... [id=db-HIONWP2SGSMKJRJGIHWJTNTOJI, 00m10s elapsed][0m[0m
+[0m[1maws_eks_node_group.this: Still destroying... [id=kotlin-workflow-engine:main, 00m20s elapsed][0m[0m
+[0m[1maws_elasticache_cluster.this: Still destroying... [id=kotlin-workflow-engine, 00m20s elapsed][0m[0m
+[0m[1maws_db_instance.this: Still destroying... [id=db-HIONWP2SGSMKJRJGIHWJTNTOJI, 00m20s elapsed][0m[0m
+[0m[1maws_eks_node_group.this: Still destroying... [id=kotlin-workflow-engine:main, 00m30s elapsed][0m[0m
+[0m[1maws_elasticache_cluster.this: Still destroying... [id=kotlin-workflow-engine, 00m30s elapsed][0m[0m
+[0m[1maws_db_instance.this: Still destroying... [id=db-HIONWP2SGSMKJRJGIHWJTNTOJI, 00m30s elapsed][0m[0m
+[0m[1maws_elasticache_cluster.this: Still destroying... [id=kotlin-workflow-engine, 00m40s elapsed][0m[0m
+[0m[1maws_eks_node_group.this: Still destroying... [id=kotlin-workflow-engine:main, 00m40s elapsed][0m[0m
+[0m[1maws_db_instance.this: Still destroying... [id=db-HIONWP2SGSMKJRJGIHWJTNTOJI, 00m40s elapsed][0m[0m
+[0m[1maws_elasticache_cluster.this: Still destroying... [id=kotlin-workflow-engine, 00m50s elapsed][0m[0m
+[0m[1maws_eks_node_group.this: Still destroying... [id=kotlin-workflow-engine:main, 00m50s elapsed][0m[0m
+[0m[1maws_db_instance.this: Still destroying... [id=db-HIONWP2SGSMKJRJGIHWJTNTOJI, 00m50s elapsed][0m[0m
+[0m[1maws_elasticache_cluster.this: Still destroying... [id=kotlin-workflow-engine, 01m00s elapsed][0m[0m
+[0m[1maws_eks_node_group.this: Still destroying... [id=kotlin-workflow-engine:main, 01m00s elapsed][0m[0m
+[0m[1maws_db_instance.this: Still destroying... [id=db-HIONWP2SGSMKJRJGIHWJTNTOJI, 01m00s elapsed][0m[0m
+[0m[1maws_elasticache_cluster.this: Still destroying... [id=kotlin-workflow-engine, 01m10s elapsed][0m[0m
+[0m[1maws_eks_node_group.this: Still destroying... [id=kotlin-workflow-engine:main, 01m10s elapsed][0m[0m
+[0m[1maws_db_instance.this: Still destroying... [id=db-HIONWP2SGSMKJRJGIHWJTNTOJI, 01m10s elapsed][0m[0m
+[0m[1maws_eks_node_group.this: Still destroying... [id=kotlin-workflow-engine:main, 01m20s elapsed][0m[0m
+[0m[1maws_elasticache_cluster.this: Still destroying... [id=kotlin-workflow-engine, 01m20s elapsed][0m[0m
+[0m[1maws_db_instance.this: Still destroying... [id=db-HIONWP2SGSMKJRJGIHWJTNTOJI, 01m20s elapsed][0m[0m
+[0m[1maws_eks_node_group.this: Still destroying... [id=kotlin-workflow-engine:main, 01m30s elapsed][0m[0m
+[0m[1maws_elasticache_cluster.this: Still destroying... [id=kotlin-workflow-engine, 01m30s elapsed][0m[0m
+[0m[1maws_db_instance.this: Still destroying... [id=db-HIONWP2SGSMKJRJGIHWJTNTOJI, 01m30s elapsed][0m[0m
+[0m[1maws_eks_node_group.this: Still destroying... [id=kotlin-workflow-engine:main, 01m40s elapsed][0m[0m
+[0m[1maws_elasticache_cluster.this: Still destroying... [id=kotlin-workflow-engine, 01m40s elapsed][0m[0m
+[0m[1maws_db_instance.this: Still destroying... [id=db-HIONWP2SGSMKJRJGIHWJTNTOJI, 01m40s elapsed][0m[0m
+[0m[1maws_eks_node_group.this: Still destroying... [id=kotlin-workflow-engine:main, 01m50s elapsed][0m[0m
+[0m[1maws_elasticache_cluster.this: Still destroying... [id=kotlin-workflow-engine, 01m50s elapsed][0m[0m
+[0m[1maws_db_instance.this: Still destroying... [id=db-HIONWP2SGSMKJRJGIHWJTNTOJI, 01m50s elapsed][0m[0m
+[0m[1maws_db_instance.this: Destruction complete after 1m55s[0m
+[0m[1maws_db_subnet_group.this: Destroying... [id=kotlin-workflow-engine][0m[0m
+[0m[1mrandom_password.db: Destroying... [id=none][0m[0m
+[0m[1maws_security_group.rds: Destroying... [id=sg-0a41a5eec0de7c967][0m[0m
+[0m[1mrandom_password.db: Destruction complete after 0s[0m
+[0m[1maws_db_subnet_group.this: Destruction complete after 0s[0m
+[0m[1maws_security_group.rds: Destruction complete after 2s[0m
+[0m[1maws_eks_node_group.this: Still destroying... [id=kotlin-workflow-engine:main, 02m00s elapsed][0m[0m
+[0m[1maws_elasticache_cluster.this: Still destroying... [id=kotlin-workflow-engine, 02m00s elapsed][0m[0m
+[0m[1maws_eks_node_group.this: Still destroying... [id=kotlin-workflow-engine:main, 02m10s elapsed][0m[0m
+[0m[1maws_elasticache_cluster.this: Still destroying... [id=kotlin-workflow-engine, 02m10s elapsed][0m[0m
+[0m[1maws_elasticache_cluster.this: Still destroying... [id=kotlin-workflow-engine, 02m20s elapsed][0m[0m
+[0m[1maws_eks_node_group.this: Still destroying... [id=kotlin-workflow-engine:main, 02m20s elapsed][0m[0m
+[0m[1maws_elasticache_cluster.this: Still destroying... [id=kotlin-workflow-engine, 02m30s elapsed][0m[0m
+[0m[1maws_eks_node_group.this: Still destroying... [id=kotlin-workflow-engine:main, 02m30s elapsed][0m[0m
+[0m[1maws_elasticache_cluster.this: Still destroying... [id=kotlin-workflow-engine, 02m40s elapsed][0m[0m
+[0m[1maws_eks_node_group.this: Still destroying... [id=kotlin-workflow-engine:main, 02m40s elapsed][0m[0m
+[0m[1maws_elasticache_cluster.this: Still destroying... [id=kotlin-workflow-engine, 02m50s elapsed][0m[0m
+[0m[1maws_eks_node_group.this: Still destroying... [id=kotlin-workflow-engine:main, 02m50s elapsed][0m[0m
+[0m[1maws_elasticache_cluster.this: Still destroying... [id=kotlin-workflow-engine, 03m00s elapsed][0m[0m
+[0m[1maws_eks_node_group.this: Still destroying... [id=kotlin-workflow-engine:main, 03m00s elapsed][0m[0m
+[0m[1maws_elasticache_cluster.this: Still destroying... [id=kotlin-workflow-engine, 03m10s elapsed][0m[0m
+[0m[1maws_eks_node_group.this: Still destroying... [id=kotlin-workflow-engine:main, 03m10s elapsed][0m[0m
+[0m[1maws_elasticache_cluster.this: Still destroying... [id=kotlin-workflow-engine, 03m20s elapsed][0m[0m
+[0m[1maws_eks_node_group.this: Still destroying... [id=kotlin-workflow-engine:main, 03m20s elapsed][0m[0m
+[0m[1maws_elasticache_cluster.this: Still destroying... [id=kotlin-workflow-engine, 03m30s elapsed][0m[0m
+[0m[1maws_eks_node_group.this: Still destroying... [id=kotlin-workflow-engine:main, 03m30s elapsed][0m[0m
+[0m[1maws_elasticache_cluster.this: Still destroying... [id=kotlin-workflow-engine, 03m40s elapsed][0m[0m
+[0m[1maws_eks_node_group.this: Still destroying... [id=kotlin-workflow-engine:main, 03m40s elapsed][0m[0m
+[0m[1maws_elasticache_cluster.this: Destruction complete after 3m50s[0m
+[0m[1maws_elasticache_subnet_group.this: Destroying... [id=kotlin-workflow-engine][0m[0m
+[0m[1maws_security_group.redis: Destroying... [id=sg-026643815eb3ba05e][0m[0m
+[0m[1maws_elasticache_subnet_group.this: Destruction complete after 0s[0m
+[0m[1maws_eks_node_group.this: Still destroying... [id=kotlin-workflow-engine:main, 03m50s elapsed][0m[0m
+[0m[1maws_security_group.redis: Destruction complete after 2s[0m
+[0m[1maws_eks_node_group.this: Still destroying... [id=kotlin-workflow-engine:main, 04m00s elapsed][0m[0m
+[0m[1maws_eks_node_group.this: Still destroying... [id=kotlin-workflow-engine:main, 04m10s elapsed][0m[0m
+[0m[1maws_eks_node_group.this: Still destroying... [id=kotlin-workflow-engine:main, 04m20s elapsed][0m[0m
+[0m[1maws_eks_node_group.this: Still destroying... [id=kotlin-workflow-engine:main, 04m30s elapsed][0m[0m
+[0m[1maws_eks_node_group.this: Still destroying... [id=kotlin-workflow-engine:main, 04m40s elapsed][0m[0m
+[0m[1maws_eks_node_group.this: Still destroying... [id=kotlin-workflow-engine:main, 04m50s elapsed][0m[0m
+[0m[1maws_eks_node_group.this: Still destroying... [id=kotlin-workflow-engine:main, 05m00s elapsed][0m[0m
+[0m[1maws_eks_node_group.this: Still destroying... [id=kotlin-workflow-engine:main, 05m10s elapsed][0m[0m
+[0m[1maws_eks_node_group.this: Still destroying... [id=kotlin-workflow-engine:main, 05m20s elapsed][0m[0m
+[0m[1maws_eks_node_group.this: Still destroying... [id=kotlin-workflow-engine:main, 05m30s elapsed][0m[0m
+[0m[1maws_eks_node_group.this: Still destroying... [id=kotlin-workflow-engine:main, 05m40s elapsed][0m[0m
+[0m[1maws_eks_node_group.this: Still destroying... [id=kotlin-workflow-engine:main, 05m50s elapsed][0m[0m
+[0m[1maws_eks_node_group.this: Still destroying... [id=kotlin-workflow-engine:main, 06m00s elapsed][0m[0m
+[0m[1maws_eks_node_group.this: Still destroying... [id=kotlin-workflow-engine:main, 06m10s elapsed][0m[0m
+[0m[1maws_eks_node_group.this: Still destroying... [id=kotlin-workflow-engine:main, 06m20s elapsed][0m[0m
+[0m[1maws_eks_node_group.this: Still destroying... [id=kotlin-workflow-engine:main, 06m30s elapsed][0m[0m
+[0m[1maws_eks_node_group.this: Still destroying... [id=kotlin-workflow-engine:main, 06m40s elapsed][0m[0m
+[0m[1maws_eks_node_group.this: Still destroying... [id=kotlin-workflow-engine:main, 06m50s elapsed][0m[0m
+[0m[1maws_eks_node_group.this: Still destroying... [id=kotlin-workflow-engine:main, 07m00s elapsed][0m[0m
+[0m[1maws_eks_node_group.this: Still destroying... [id=kotlin-workflow-engine:main, 07m10s elapsed][0m[0m
+[0m[1maws_eks_node_group.this: Still destroying... [id=kotlin-workflow-engine:main, 07m20s elapsed][0m[0m
+[0m[1maws_eks_node_group.this: Still destroying... [id=kotlin-workflow-engine:main, 07m30s elapsed][0m[0m
+[0m[1maws_eks_node_group.this: Still destroying... [id=kotlin-workflow-engine:main, 07m40s elapsed][0m[0m
+[0m[1maws_eks_node_group.this: Still destroying... [id=kotlin-workflow-engine:main, 07m50s elapsed][0m[0m
+[0m[1maws_eks_node_group.this: Still destroying... [id=kotlin-workflow-engine:main, 08m00s elapsed][0m[0m
+[0m[1maws_eks_node_group.this: Still destroying... [id=kotlin-workflow-engine:main, 08m10s elapsed][0m[0m
+[0m[1maws_eks_node_group.this: Destruction complete after 8m15s[0m
+[0m[1maws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"]: Destroying... [id=kotlin-workflow-engine-node-<account><account>04][0m[0m
+[0m[1maws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy"]: Destroying... [id=kotlin-workflow-engine-node-<account><account>03][0m[0m
+[0m[1maws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy"]: Destroying... [id=kotlin-workflow-engine-node-<account><account>05][0m[0m
+[0m[1maws_eks_cluster.this: Destroying... [id=kotlin-workflow-engine][0m[0m
+[0m[1maws_launch_template.node: Destroying... [id=lt-0ff604e19d20c1f8d][0m[0m
+[0m[1maws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy"]: Destruction complete after 2s[0m
+[0m[1maws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy"]: Destruction complete after 2s[0m
+[0m[1maws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"]: Destruction complete after 2s[0m
+[0m[1maws_iam_role.node: Destroying... [id=kotlin-workflow-engine-node][0m[0m
+[0m[1maws_launch_template.node: Destruction complete after 2s[0m
+[0m[1maws_iam_role.node: Destruction complete after 1s[0m
+[0m[1maws_eks_cluster.this: Still destroying... [id=kotlin-workflow-engine, 00m10s elapsed][0m[0m
+[0m[1maws_eks_cluster.this: Still destroying... [id=kotlin-workflow-engine, 00m20s elapsed][0m[0m
+[0m[1maws_eks_cluster.this: Still destroying... [id=kotlin-workflow-engine, 00m30s elapsed][0m[0m
+[0m[1maws_eks_cluster.this: Still destroying... [id=kotlin-workflow-engine, 00m40s elapsed][0m[0m
+[0m[1maws_eks_cluster.this: Still destroying... [id=kotlin-workflow-engine, 00m50s elapsed][0m[0m
+[0m[1maws_eks_cluster.this: Still destroying... [id=kotlin-workflow-engine, 01m00s elapsed][0m[0m
+[0m[1maws_eks_cluster.this: Still destroying... [id=kotlin-workflow-engine, 01m10s elapsed][0m[0m
+[0m[1maws_eks_cluster.this: Still destroying... [id=kotlin-workflow-engine, 01m20s elapsed][0m[0m
+[0m[1maws_eks_cluster.this: Still destroying... [id=kotlin-workflow-engine, 01m30s elapsed][0m[0m
+[0m[1maws_eks_cluster.this: Still destroying... [id=kotlin-workflow-engine, 01m40s elapsed][0m[0m
+[0m[1maws_eks_cluster.this: Still destroying... [id=kotlin-workflow-engine, 01m50s elapsed][0m[0m
+[0m[1maws_eks_cluster.this: Still destroying... [id=kotlin-workflow-engine, 02m00s elapsed][0m[0m
+[0m[1maws_eks_cluster.this: Destruction complete after 2m5s[0m
+[0m[1maws_iam_role_policy_attachment.cluster: Destroying... [id=kotlin-workflow-engine-cluster-<account><account>06][0m[0m
+[0m[1maws_iam_role_policy_attachment.cluster: Destruction complete after 2s[0m
+[0m[1maws_iam_role.cluster: Destroying... [id=kotlin-workflow-engine-cluster][0m[0m
+[0m[1maws_iam_role.cluster: Destruction complete after 0s[0m
+[0m[1m[32m
+Destroy complete! Resources: 20 destroyed.[0m

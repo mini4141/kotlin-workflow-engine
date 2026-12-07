@@ -1,0 +1,58 @@
+== submit and approve one case on EKS
+# POST /cases
+{
+    "id": 1,
+    "applicant": "Alice Example",
+    "amount": 12000.0,
+    "status": "SUBMITTED",
+    "createdAt": "2026-12-07T07:07:42.256534Z",
+    "riskScore": null,
+    "instanceKey": 2251799813685312,
+    "steps": []
+}
+# GET /cases?open=true (first call, then second call)
+X-Cache: MISS
+[{"id":1,"applicant":"Alice Example","amount":12000.00,"status":"PENDING_APPROVAL","createdAt":"2026-12-07T07:07:42.256534Z","riskScore":710,"instanceKey":2251799813685312,"steps":[]}]
+X-Cache: HIT
+[{"id":1,"applicant":"Alice Example","amount":12000.00,"status":"PENDING_APPROVAL","createdAt":"2026-12-07T07:07:42.256534Z","riskScore":710,"instanceKey":2251799813685312,"steps":[]}]
+# POST /cases/1/decision
+# GET /cases/1
+{
+    "id": 1,
+    "applicant": "Alice Example",
+    "amount": 12000.0,
+    "status": "APPROVED",
+    "createdAt": "2026-12-07T07:07:42.256534Z",
+    "riskScore": 710,
+    "instanceKey": 2251799813685312,
+    "steps": [
+        {
+            "step": "Submit",
+            "at": "2026-12-07T07:07:42.931982Z"
+        },
+        {
+            "step": "Risk check",
+            "at": "2026-12-07T07:07:43.983364Z"
+        },
+        {
+            "step": "Approve",
+            "at": "2026-12-07T07:07:48.458307Z"
+        }
+    ]
+}
+PASS headline: case 1 steps=[Submit,Risk check,Approve] notifications=3
+== archived case in S3
+2026-12-07 14:07:50        337 1.json
+{
+    "id": 1,
+    "applicant": "Alice Example",
+    "amount": 12000.0,
+    "status": "APPROVED",
+    "createdAt": "2026-12-07T07:07:42.256534Z",
+    "riskScore": 710,
+    "instanceKey": <account>5312,
+    "steps": [
+        {
+            "step": "Submit",
+            "at": "2026-12-07T07:07:42.931982Z"
+PASS: case 1 completed on EKS and archived in S3
