@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.kwe.notifications.NotificationListenerTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-07T06:07:36.433Z" hostname="DESKTOP-LSTSC86" time="0.364">
+  <properties/>
+  <testcase name="keepsTheLatestNotificationFirst()" classname="dev.kwe.notifications.NotificationListenerTest" time="0.364"/>
+  <system-out><![CDATA[13:07:36.716 [Test worker] INFO dev.kwe.notifications.NotificationListener -- NOTIFY {"caseId":1,"step":"Submit"}
+13:07:36.742 [Test worker] INFO dev.kwe.notifications.NotificationListener -- NOTIFY {"caseId":1,"step":"Risk check"}
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

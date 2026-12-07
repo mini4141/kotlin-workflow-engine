@@ -1,0 +1,9 @@
+body { font-family: system-ui, sans-serif; margin: 0; background: #f4f6f8; color: #1d2733; }
+main { max-width: 860px; margin: 0 auto; padding: 24px; }
+section { background: #fff; border-radius: 8px; padding: 16px 20px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+h1 { font-size: 24px; } h2 { font-size: 16px; margin-top: 0; }
+table { width: 100%; border-collapse: collapse; } th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #e5e9ee; }
+input { padding: 6px 8px; margin-right: 8px; } button { padding: 6px 12px; cursor: pointer; }
+.status { padding: 2px 8px; border-radius: 10px; background: #e5e9ee; font-size: 12px; }
+.status.approved { background: #cdeed7; } .status.rejected { background: #f6d2d2; } .status.pending_approval { background: #fff0c2; }
+.error { color: #b00020; }

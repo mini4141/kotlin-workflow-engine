@@ -1,0 +1,38 @@
+# Mirrors .github/workflows/ci.yml to show both CI styles.
+stages: [build, test]
+
+jvm:
+  stage: build
+  image: eclipse-temurin:21-jdk
+  script:
+    - ./gradlew --no-daemon :case-service:test :notifications:test :case-service:bootJar :notifications:bootJar
+
+integration:
+  stage: test
+  image: eclipse-temurin:21-jdk
+  services: ["docker:dind"]
+  variables: { DOCKER_HOST: "tcp://docker:2375", TESTCONTAINERS_HOST_OVERRIDE: docker }
+  script:
+    - ./gradlew --no-daemon :case-service:integrationTest
+
+risk-stub:
+  stage: test
+  image: python:3.12-slim
+  script:
+    - pip install -r risk-stub/requirements.txt pytest httpx
+    - cd risk-stub && python -m pytest -q
+
+console:
+  stage: test
+  image: node:20
+  script:
+    - cd console && npm ci && npm run lint && npm run build
+
+infra:
+  stage: test
+  image:
+    name: hashicorp/terraform:1.9
+    entrypoint: [""]
+  script:
+    - terraform -chdir=infra init -backend=false -input=false
+    - terraform -chdir=infra validate

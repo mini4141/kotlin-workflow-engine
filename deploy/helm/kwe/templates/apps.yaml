@@ -1,0 +1,117 @@
+apiVersion: v1
+kind: Secret
+metadata: { name: kwe-db }
+type: Opaque
+stringData:
+  password: {{ required "db.password is required" .Values.db.password | quote }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: risk-stub }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: risk-stub } }
+  template:
+    metadata: { labels: { app: risk-stub } }
+    spec:
+      containers:
+        - name: risk-stub
+          image: "{{ required "image.registry is required" .Values.image.registry }}:risk-stub-{{ .Values.image.tag }}"
+          imagePullPolicy: Always
+          ports: [{ containerPort: 8000 }]
+          readinessProbe: { httpGet: { path: /healthz, port: 8000 }, periodSeconds: 5 }
+          resources: { requests: { memory: 96Mi, cpu: 50m }, limits: { memory: 192Mi } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: risk-stub }
+spec:
+  selector: { app: risk-stub }
+  ports: [{ port: 8000, targetPort: 8000 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: case-service }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: case-service } }
+  template:
+    metadata: { labels: { app: case-service } }
+    spec:
+      containers:
+        - name: case-service
+          image: "{{ .Values.image.registry }}:case-service-{{ .Values.image.tag }}"
+          imagePullPolicy: Always
+          env:
+            - { name: SPRING_DATASOURCE_URL, value: "jdbc:mysql://{{ required "db.host is required" .Values.db.host }}:3306/{{ .Values.db.name }}" }
+            - { name: SPRING_DATASOURCE_USERNAME, value: {{ .Values.db.user | quote }} }
+            - name: SPRING_DATASOURCE_PASSWORD
+              valueFrom: { secretKeyRef: { name: kwe-db, key: password } }
+            - { name: REDIS_HOST, value: {{ required "redis.host is required" .Values.redis.host | quote }} }
+            - { name: REDIS_PORT, value: "6379" }
+            - { name: KAFKA_BOOTSTRAP, value: "redpanda:9092" }
+            - { name: CAMUNDA_GRPC_ADDRESS, value: "http://camunda:26500" }
+            - { name: CAMUNDA_REST_ADDRESS, value: "http://camunda:8080" }
+            - { name: RISK_URL, value: "http://risk-stub:8000" }
+            - { name: KWE_ARCHIVE_BUCKET, value: {{ required "backupBucket is required" .Values.backupBucket | quote }} }
+            - { name: AWS_REGION, value: {{ .Values.awsRegion | quote }} }
+          ports: [{ containerPort: 8080 }]
+          readinessProbe: { httpGet: { path: /healthz, port: 8080 }, initialDelaySeconds: 20, periodSeconds: 5, failureThreshold: 40 }
+          resources: { requests: { memory: 512Mi, cpu: 100m }, limits: { memory: 768Mi } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: case-service }
+spec:
+  selector: { app: case-service }
+  ports: [{ port: 8080, targetPort: 8080 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: notifications }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: notifications } }
+  template:
+    metadata: { labels: { app: notifications } }
+    spec:
+      containers:
+        - name: notifications
+          image: "{{ .Values.image.registry }}:notifications-{{ .Values.image.tag }}"
+          imagePullPolicy: Always
+          env:
+            - { name: KAFKA_BOOTSTRAP, value: "redpanda:9092" }
+          ports: [{ containerPort: 8080 }]
+          readinessProbe: { httpGet: { path: /healthz, port: 8080 }, initialDelaySeconds: 20, periodSeconds: 5, failureThreshold: 40 }
+          resources: { requests: { memory: 384Mi, cpu: 100m }, limits: { memory: 512Mi } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: notifications }
+spec:
+  selector: { app: notifications }
+  ports: [{ port: 8080, targetPort: 8080 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: console }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: console } }
+  template:
+    metadata: { labels: { app: console } }
+    spec:
+      containers:
+        - name: console
+          image: "{{ .Values.image.registry }}:console-{{ .Values.image.tag }}"
+          imagePullPolicy: Always
+          ports: [{ containerPort: 80 }]
+          readinessProbe: { httpGet: { path: /, port: 80 }, periodSeconds: 5 }
+          resources: { requests: { memory: 32Mi, cpu: 20m }, limits: { memory: 64Mi } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: console }
+spec:
+  selector: { app: console }
+  ports: [{ port: 80, targetPort: 80 }]

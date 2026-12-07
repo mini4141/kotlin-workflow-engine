@@ -1,0 +1,98 @@
+# Kafka (Redpanda pod), Elasticsearch and Camunda. All use emptyDir: the showcase is short-lived.
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: redpanda }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: redpanda } }
+  template:
+    metadata: { labels: { app: redpanda } }
+    spec:
+      containers:
+        - name: redpanda
+          image: {{ .Values.redpandaImage }}
+          args:
+            - redpanda
+            - start
+            - --smp=1
+            - --memory=512M
+            - --overprovisioned
+            - --node-id=0
+            - --kafka-addr=internal://0.0.0.0:9092
+            - --advertise-kafka-addr=internal://redpanda:9092
+          ports: [{ containerPort: 9092 }]
+          readinessProbe: { tcpSocket: { port: 9092 }, initialDelaySeconds: 10, periodSeconds: 5 }
+          resources: { requests: { memory: 768Mi, cpu: 100m }, limits: { memory: 1Gi } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: redpanda }
+spec:
+  selector: { app: redpanda }
+  ports: [{ port: 9092, targetPort: 9092 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: elasticsearch }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: elasticsearch } }
+  template:
+    metadata: { labels: { app: elasticsearch } }
+    spec:
+      containers:
+        - name: elasticsearch
+          image: {{ .Values.elasticsearchImage }}
+          env:
+            - { name: discovery.type, value: single-node }
+            - { name: xpack.security.enabled, value: "false" }
+            - { name: ES_JAVA_OPTS, value: "-Xms512m -Xmx512m" }
+          ports: [{ containerPort: 9200 }]
+          readinessProbe: { httpGet: { path: /_cluster/health, port: 9200 }, initialDelaySeconds: 20, periodSeconds: 5, failureThreshold: 30 }
+          resources: { requests: { memory: 1Gi, cpu: 200m }, limits: { memory: 1280Mi } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: elasticsearch }
+spec:
+  selector: { app: elasticsearch }
+  ports: [{ port: 9200, targetPort: 9200 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: camunda }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: camunda } }
+  template:
+    metadata: { labels: { app: camunda } }
+    spec:
+      containers:
+        - name: camunda
+          image: {{ .Values.camundaImage }}
+          env:
+            - { name: CAMUNDA_SECURITY_AUTHENTICATION_UNPROTECTEDAPI, value: "true" }
+            - { name: CAMUNDA_SECURITY_AUTHORIZATIONS_ENABLED, value: "false" }
+            - { name: CAMUNDA_SECURITY_INITIALIZATION_USERS_0_USERNAME, value: demo }
+            - { name: CAMUNDA_SECURITY_INITIALIZATION_USERS_0_PASSWORD, value: demo }
+            - { name: CAMUNDA_SECURITY_INITIALIZATION_USERS_0_NAME, value: Demo }
+            - { name: CAMUNDA_SECURITY_INITIALIZATION_USERS_0_EMAIL, value: demo@example.com }
+            - { name: CAMUNDA_SECURITY_INITIALIZATION_DEFAULTROLES_ADMIN_USERS_0, value: demo }
+            - { name: CAMUNDA_DATA_SECONDARYSTORAGE_TYPE, value: elasticsearch }
+            - { name: CAMUNDA_DATA_SECONDARYSTORAGE_ELASTICSEARCH_URL, value: "http://elasticsearch:9200" }
+            - { name: JAVA_TOOL_OPTIONS, value: "-Xms512m -Xmx1024m" }
+          ports:
+            - { containerPort: 8080 }
+            - { containerPort: 26500 }
+            - { containerPort: 9600 }
+          readinessProbe: { httpGet: { path: /actuator/health/readiness, port: 9600 }, initialDelaySeconds: 30, periodSeconds: 10, failureThreshold: 30 }
+          resources: { requests: { memory: 1536Mi, cpu: 300m }, limits: { memory: 2Gi } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: camunda }
+spec:
+  selector: { app: camunda }
+  ports:
+    - { name: http, port: 8080, targetPort: 8080 }
+    - { name: grpc, port: 26500, targetPort: 26500 }

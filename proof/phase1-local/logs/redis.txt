@@ -1,0 +1,3 @@
+$ redis-cli keys / ttl after a list call
+cases:open
+13

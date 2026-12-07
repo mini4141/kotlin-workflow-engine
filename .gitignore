@@ -1,0 +1,32 @@
+# local state and generated files
+.local/
+.env
+*.log
+# build output and dependencies
+build/
+bin/
+out/
+dist/
+target/
+obj/
+.gradle/
+.kotlin/
+.venv/
+node_modules/
+__pycache__/
+*.class
+# terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+# kube and keys
+kubeconfig*
+*.pem
+*.key
+# generated helm inputs and test output
+deploy/helm/kwe/files/
+console/test-results/
+tests/e2e/test-results/
+tests/e2e/playwright-report/

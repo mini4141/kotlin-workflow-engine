@@ -1,0 +1,146 @@
+name: kotlin-workflow-engine
+
+x-labels: &labels
+  project: kotlin-workflow-engine
+
+services:
+  mysql:
+    image: mysql:8.4
+    labels: *labels
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-kwe-root-local-only}
+      MYSQL_DATABASE: kwe
+      MYSQL_USER: kwe
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-kwe-local-only}
+    ports: ["53306:3306"]
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  redis:
+    image: redis:7.4-alpine
+    labels: *labels
+    ports: ["56379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redpanda:
+    image: docker.redpanda.com/redpandadata/redpanda:v24.3.18
+    labels: *labels
+    command:
+      - redpanda
+      - start
+      - --smp=1
+      - --memory=512M
+      - --overprovisioned
+      - --node-id=0
+      - --kafka-addr=internal://0.0.0.0:9092,external://0.0.0.0:19092
+      - --advertise-kafka-addr=internal://redpanda:9092,external://localhost:59092
+    ports: ["59092:19092"]
+    healthcheck:
+      test: ["CMD-SHELL", "rpk cluster health | grep -q 'Healthy:.*true'"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.19.0
+    labels: *labels
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      ES_JAVA_OPTS: -Xms512m -Xmx512m
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:9200/_cluster/health | grep -qE 'green|yellow'"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+
+  camunda:
+    image: camunda/camunda:8.8.49
+    labels: *labels
+    depends_on:
+      elasticsearch: {condition: service_healthy}
+    environment:
+      CAMUNDA_SECURITY_AUTHENTICATION_UNPROTECTEDAPI: "true"
+      CAMUNDA_SECURITY_AUTHORIZATIONS_ENABLED: "false"
+      CAMUNDA_SECURITY_INITIALIZATION_USERS_0_USERNAME: demo
+      CAMUNDA_SECURITY_INITIALIZATION_USERS_0_PASSWORD: demo
+      CAMUNDA_SECURITY_INITIALIZATION_USERS_0_NAME: Demo
+      CAMUNDA_SECURITY_INITIALIZATION_USERS_0_EMAIL: demo@example.com
+      CAMUNDA_SECURITY_INITIALIZATION_DEFAULTROLES_ADMIN_USERS_0: demo
+      CAMUNDA_DATA_SECONDARYSTORAGE_TYPE: elasticsearch
+      CAMUNDA_DATA_SECONDARYSTORAGE_ELASTICSEARCH_URL: http://elasticsearch:9200
+      JAVA_TOOL_OPTIONS: -Xms512m -Xmx1024m
+    ports: ["18080:8080", "26500:26500"]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:9600/actuator/health/readiness >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 40
+
+  risk-stub:
+    build: ./risk-stub
+    image: kwe/risk-stub:local
+    labels: *labels
+    ports: ["18083:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8000/healthz')"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  case-service:
+    build: ./case-service
+    image: kwe/case-service:local
+    labels: *labels
+    depends_on:
+      mysql: {condition: service_healthy}
+      redis: {condition: service_healthy}
+      redpanda: {condition: service_healthy}
+      camunda: {condition: service_healthy}
+      risk-stub: {condition: service_healthy}
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/kwe
+      SPRING_DATASOURCE_USERNAME: kwe
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_PASSWORD:-kwe-local-only}
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      KAFKA_BOOTSTRAP: redpanda:9092
+      CAMUNDA_GRPC_ADDRESS: http://camunda:26500
+      CAMUNDA_REST_ADDRESS: http://camunda:8080
+      RISK_URL: http://risk-stub:8000
+    ports: ["18081:8080"]
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/localhost/8080 && printf \"GET /healthz HTTP/1.0\r\n\r\n\" >&3 && grep -q 200 <&3'"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+
+  notifications:
+    build: ./notifications
+    image: kwe/notifications:local
+    labels: *labels
+    depends_on:
+      redpanda: {condition: service_healthy}
+    environment:
+      KAFKA_BOOTSTRAP: redpanda:9092
+    ports: ["18082:8080"]
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/localhost/8080 && printf \"GET /healthz HTTP/1.0\r\n\r\n\" >&3 && grep -q 200 <&3'"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+
+  console:
+    build: ./console
+    image: kwe/console:local
+    labels: *labels
+    depends_on:
+      case-service: {condition: service_healthy}
+    ports: ["13000:80"]

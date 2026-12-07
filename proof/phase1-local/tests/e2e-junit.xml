@@ -1,0 +1,6 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="8.529841999999999">
+<testsuite name="case-flow.spec.ts" timestamp="2026-12-07T06:46:36.008Z" hostname="" tests="1" failures="0" skipped="0" time="4.867" errors="0">
+<testcase name="a case is submitted and approved in the console" classname="case-flow.spec.ts" time="4.867">
+</testcase>
+</testsuite>
+</testsuites>

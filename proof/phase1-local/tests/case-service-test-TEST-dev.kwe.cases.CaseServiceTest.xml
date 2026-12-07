@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.kwe.cases.CaseServiceTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-07T06:42:44.211Z" hostname="DESKTOP-LSTSC86" time="2.396">
+  <properties/>
+  <testcase name="the open list is served from the cache on the second call()" classname="dev.kwe.cases.CaseServiceTest" time="2.147"/>
+  <testcase name="recording a step updates the case, stores the step, publishes an event and evicts the cache()" classname="dev.kwe.cases.CaseServiceTest" time="0.224"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[WARNING: A Java agent has been loaded dynamically (C:\Users\ThinkPad\.gradle\caches\modules-2\files-2.1\net.bytebuddy\byte-buddy-agent\1.17.8\f09415827a71be7ed621c7bd02550678f28bc81c\byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+]]></system-err>
+</testsuite>

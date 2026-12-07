@@ -1,0 +1,15 @@
+image:
+  registry: ""          # ECR repository URL; images are <registry>:<name>
+  tag: cloud
+camundaImage: camunda/camunda:8.8.49
+elasticsearchImage: docker.elastic.co/elasticsearch/elasticsearch:8.19.0
+redpandaImage: docker.redpanda.com/redpandadata/redpanda:v24.3.18
+db:
+  host: ""
+  name: kwe
+  user: kwe
+  password: ""
+redis:
+  host: ""
+backupBucket: ""        # S3 bucket for archived cases
+awsRegion: ap-southeast-2
